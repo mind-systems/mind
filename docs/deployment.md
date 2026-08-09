@@ -14,16 +14,16 @@ Images are built locally and pushed to the server. The server runs containers vi
 
 Connect: `ssh -i ~/.ssh/compmaster_host -p 2222 user@185.138.186.243`
 
-## Dev environment
+## Staging environment
 
 | Service | URL | Internal port |
 |---------|-----|---------------|
-| mind_api | https://dev-api.mind-awake.life | 3001 |
-| mind_web | https://dev.mind-awake.life | 8001 |
-| PostgreSQL | — | 5434 (host) |
-| gRPC | grpc-dev.mind-awake.life | 50052 |
+| mind_api | https://staging-api.mind-awake.life | 3001 |
+| mind_web | https://staging.mind-awake.life | 8001 |
+| PostgreSQL | — | not published; reachable only inside the compose network |
+| gRPC | grpc-staging.mind-awake.life | 50052 |
 
-nginx on the server proxies all HTTPS traffic; containers are not exposed directly.
+nginx on the server terminates TLS and proxies those hostnames. The container ports are published on all host interfaces rather than bound to loopback, so 3001, 8001 and 50052 also answer directly on the local network — the hostnames are the intended route, not the only one.
 
 ## Deploy script
 
@@ -72,7 +72,8 @@ Both projects reference `observe-js` via git tag:
 
 | Port | Service |
 |------|---------|
-| 3001 | mind_api dev |
-| 5434 | PostgreSQL dev |
-| 50052 | gRPC dev |
-| 8001 | mind_web dev |
+| 3001 | mind_api staging |
+| 50052 | gRPC staging |
+| 8001 | mind_web staging |
+
+Host port allocation on that machine is owned by the machine's own record in the `digital_ocean` repository. This table is a copy; where the two disagree, the machine's record is right.
