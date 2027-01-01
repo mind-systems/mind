@@ -1,3 +1,5 @@
+> Owner: 1726387+mNizhurin@users.noreply.github.com
+
 # Mind — Root Roadmap
 
 > Cross-project coordination layer: deployment, infrastructure, and architectural decisions spanning all sub-projects.
